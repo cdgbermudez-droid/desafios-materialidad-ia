@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafíos de la materialidad de la IA · Recursos del taller · CIIE · DFDP</title>
+<meta name="description" content="Sitio de recursos del taller Cultura Digital y Educación Ambiental Integral sobre la materialidad de la inteligencia artificial. Una ilustración animada en el centro (una nube conectada por cables a un chip de IA del que crece una planta con raíces de circuitos que llegan a minerales) y salas circulares alrededor que abren encuentros, videos, casos, mapas, juegos, lecturas, galería y bibliografía. Tiene buscador y filtros por tipo de recurso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--celeste:#00AEC3;--celeste-osc:#007f8f;--celeste-claro:#E5F7F9;--gris:#414042;--gris-suave:#6d6c70;--linea:#dfe3e6;--magenta:#E5177E;--magenta-osc:#c2136a;--blanco:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanco);color:var(--gris);font:17px/1.55 "Encode Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--celeste-osc)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.saltar{position:absolute;left:-999px;top:8px;background:var(--gris);color:#fff;padding:8px 14px;border-radius:8px;z-index:9}
+.saltar:focus{left:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="inicio">
+<a class="saltar" href="#todos">Saltar a los recursos</a>
+
+<style>
+header.top{padding:20px 0 6px}
+.top .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:16px;flex:1 1 440px}
+.marca img{height:90px;width:auto;flex:0 0 auto}
+.marca h1{margin:0;font-size:clamp(24px,3.2vw,36px);line-height:1.08;font-weight:800;color:var(--gris)}
+.marca h1 span{color:var(--celeste-osc)}
+.marca p{margin:5px 0 0;font-size:15px;color:var(--gris-suave)}
+.buscar{flex:0 1 340px;display:flex;align-items:center;gap:10px;border:2px solid var(--gris);border-radius:14px;padding:10px 14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.buscar input{border:0;outline:0;font:inherit;font-size:16px;width:100%;color:var(--gris);background:none}
+.buscar:focus-within{border-color:var(--celeste-osc);box-shadow:0 0 0 4px var(--celeste-claro)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="marca">
+      <img src="https://lh3.googleusercontent.com/d/1w6OjnIk7R664k26u0vPBUYb8TFL2i_1f" alt="Dirección General de Cultura y Educación. Gobierno de la Provincia de Buenos Aires" width="31" height="78">
+      <div>
+        <h1>Desafíos de la <span>materialidad de la IA</span></h1>
+        <p>Recursos del taller «Cultura Digital y Educación Ambiental Integral» · Cultura Digital · CIIE · DFDP</p>
+      </div>
+    </div>
+    <label class="buscar" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#414042" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span class="saltar">Buscar un recurso</span>
+      <input id="q" type="search" placeholder="Buscar: litio, cables, juegos…" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<style>
+.escena{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a b" "m m";gap:14px 28px;align-items:start;max-width:1180px;margin:0 auto;padding:10px 20px 30px}
+.col.izq{grid-area:a}.col.der{grid-area:b}.centro{grid-area:m}
+body.modo-sala .escena{display:none}
+.col{display:flex;flex-wrap:wrap;gap:22px 18px;z-index:3;align-items:center}
+.col.der{justify-content:flex-end}
+.col .cartel{flex:1 1 200px;max-width:280px}
+.col .dato{flex:1 1 200px;max-width:260px}
+.cartel{background:#fff;border:3px solid var(--gris);border-radius:12px;padding:10px 14px;text-align:center;position:relative;text-decoration:none;color:var(--gris);box-shadow:0 4px 0 var(--gris);transition:transform .2s,box-shadow .2s,background .2s;animation:cae .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.cartel::before,.cartel::after{content:"";position:absolute;bottom:-18px;width:4px;height:15px;background:var(--gris)}
+.cartel::before{left:22%}.cartel::after{right:22%}
+.cartel b{display:block;font-size:17px;line-height:1.18}
+.cartel small{display:block;font-size:13px;color:var(--gris-suave);margin-top:2px}
+a.cartel:hover{background:var(--celeste-claro);transform:translateY(-4px) rotate(-1deg);box-shadow:0 8px 0 var(--gris)}
+a.cartel:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gris)}
+a.cartel .flecha{color:var(--magenta);font-weight:800;display:inline-block;transition:transform .2s}
+a.cartel:hover .flecha{transform:translateX(5px)}
+@keyframes cae{from{opacity:0;transform:translateY(-24px)}}
+.ticker{margin-top:7px;background:var(--gris);color:#fff;border-radius:6px;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:600;padding:3px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:corre 28s linear infinite}
+@keyframes corre{to{transform:translateX(-100%)}}
+.pista{font-size:15px;font-weight:700;color:var(--celeste-osc);text-align:center;margin:14px auto 0;max-width:520px}
+.pista i{display:block;font-style:normal;font-weight:500;color:var(--gris-suave);font-size:13px;margin-top:4px}
+.dato{border-left:5px solid var(--magenta);padding:2px 0 2px 14px;animation:cae .8s .6s both;line-height:1.35}
+.dato b{display:block;font-size:30px;line-height:1;color:var(--magenta-osc);font-weight:800}
+.dato span{font-size:14px;color:var(--gris-suave)}
+.mundo{position:relative;width:min(calc(100% - 300px),calc(100svh - 290px),720px);min-width:300px;margin:6px auto 0}
+.orbita{position:relative;aspect-ratio:1/1;width:100%}
+.orbita::before{content:"";position:absolute;inset:16%;border:2px dashed #b9e9ef;border-radius:50%;animation:gira 80s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.rayos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rayos line{stroke:var(--celeste);stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round;opacity:.75;animation:rayo 1.1s ease-out both,fluye 2.4s linear infinite;animation-delay:var(--d),calc(var(--d) + 1.1s)}
+@keyframes rayo{from{opacity:0;stroke-dashoffset:60}}
+@keyframes fluye{to{stroke-dashoffset:-22}}
+.globo{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1/1;transform:translate(-50%,-50%);z-index:1}
+.ilus{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 0 rgba(65,64,66,.12));animation:aparece 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes aparece{from{opacity:0;transform:scale(.8) rotate(-8deg)}}
+.ilus .cable{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:3 5;stroke-linecap:round;animation:flujo 1.4s linear infinite}
+.ilus .raiz{fill:none;stroke:#00AEC3;stroke-width:2.4;stroke-dasharray:4 5;stroke-linecap:round;animation:flujo 1.6s linear infinite reverse}
+@keyframes flujo{to{stroke-dashoffset:-16}}
+.ilus .nube{animation:flota 5s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translate(6px,-3px)}}
+.ilus .cristal{animation:brilla 2.8s ease-in-out infinite}
+@keyframes brilla{50%{opacity:.55}}
+.ilus .hoja{transform-box:fill-box;transform-origin:100% 100%;animation:mece 3.6s ease-in-out infinite alternate}
+.ilus .h2{transform-origin:0% 100%;animation-delay:-1.8s}
+@keyframes mece{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.ilus .chip rect{animation:late 2.4s ease-in-out infinite}
+@keyframes late{50%{stroke:#E5177E}}
+.ilus .sol{animation:late2 6s ease-in-out infinite}
+@keyframes late2{50%{r:16px}}
+.salas{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sala{pointer-events:auto;position:absolute;left:var(--x);top:var(--y);width:9%;transform:translate(-50%,-50%);animation:sale .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);display:block;text-decoration:none;color:var(--gris);transition:transform .2s}
+.sala:hover,.sala:focus-visible{transform:translate(-50%,-50%) scale(1.12);z-index:5}
+@keyframes sale{from{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.25)}}
+.sala .vista{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:var(--celeste-claro);border:4px solid var(--gris);display:block;transition:border-color .2s,box-shadow .2s}
+.sala:hover .vista{border-color:var(--magenta);box-shadow:0 0 0 6px rgba(229,23,126,.18)}
+.sala .vista img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.sala:hover .vista img{transform:scale(1.15)}
+.sala .vista svg{position:absolute;inset:0;margin:auto;width:52%;height:auto}
+.sala .num{position:absolute;top:3%;right:3%;min-width:21px;height:21px;padding:0 4px;border-radius:11px;background:#fff;border:2px solid var(--gris);font-style:normal;font-weight:800;font-size:11px;display:grid;place-items:center;color:var(--gris)}
+.sala .num:empty{display:none}
+.sala .rotulo{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);color:#fff;font-weight:700;font-size:12.5px;line-height:1.15;text-align:center;padding:5px 9px;border-radius:9px;width:max-content;max-width:140px;z-index:3}
+.sala.arriba .rotulo{top:auto;bottom:calc(100% + 6px)}
+.sala.der .rotulo{left:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:left}
+.sala.izq .rotulo{left:auto;right:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:right}
+.c1 .rotulo{background:var(--celeste-osc)}.c2 .rotulo{background:var(--gris)}.c3 .rotulo{background:var(--magenta-osc)}.c4 .rotulo{background:#0a6a78}
+.sala.puerta .vista{background:#fff}
+.sala.puerta .vista svg{width:44%;top:auto;bottom:0}
+@media (max-width:999px){.escena{grid-template-columns:1fr;grid-template-areas:"a" "b" "m"}.col.der{justify-content:flex-start}.mundo{width:min(calc(100% - 260px),640px)}}
+@media (max-width:699px){
+  .escena{grid-template-columns:1fr;grid-template-areas:"a" "m" "b"}
+  .mundo{width:100%}
+  .orbita{aspect-ratio:auto}
+  .orbita::before,.rayos{display:none}
+  .globo{position:relative;left:auto;top:auto;transform:none;width:min(80%,330px);margin:0 auto 24px}
+  .salas{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+  .sala,.sala.arriba,.sala.der,.sala.izq{position:static;width:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:6px;animation:none}
+  .sala:hover{transform:scale(1.05)}
+  .sala .vista{width:76px}
+  .sala .rotulo,.sala.arriba .rotulo,.sala.der .rotulo,.sala.izq .rotulo{position:static;transform:none;text-align:center;max-width:100%}
+  .dato{display:none}
+}
+</style>
+<main>
+<div class="escena" aria-label="Salas del mundo">
+  <div class="col izq">
+    <div class="cartel" style="--d:.1s">
+      <b>Tres encuentros</b>
+      <small>del taller presencial</small>
+      <div class="ticker" aria-hidden="true"><span>1 · Educación Ambiental Integral: pedagogía del cuidado para la justicia ambiental &nbsp;•&nbsp; 2 · La materialidad de la red y las huellas del Tecnoceno &nbsp;•&nbsp; 3 · Conflictos situados, soberanía tecnológica y producción didáctica</span></div>
+    </div>
+    <div class="dato"><b>700 litros</b><span>de salmuera por kilo de litio producido, en zonas áridas con acuíferos compartidos</span></div>
+  </div>
+
+  <div class="centro">
+    <div class="mundo">
+      <div class="orbita">
+        <div class="globo" id="globo">
+          <svg class="ilus" viewBox="0 0 200 200" role="img" aria-label="Ilustración: una nube de datos conectada por cables a un chip de inteligencia artificial; del chip crece una planta y sus raíces son circuitos que llegan a minerales bajo tierra">
+            <defs><clipPath id="cir"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+            <g clip-path="url(#cir)">
+              <rect width="200" height="200" fill="#00AEC3"/>
+              <circle class="sol" cx="164" cy="38" r="11" fill="#E5F7F9"/>
+              <g class="nube"><path d="M36 54a12 12 0 0 1 4-23 16 16 0 0 1 30-5 12 12 0 0 1 18 10 10 10 0 0 1-2 18z" fill="#fff"/><path class="bit" d="M50 44h4M58 44h8M70 44h3" stroke="#00AEC3" stroke-width="2.4" stroke-linecap="round"/></g>
+              <path class="cable baja" d="M52 54C52 80 70 92 82 100"/>
+              <path class="cable baja" d="M74 54C78 76 84 86 90 94" style="animation-delay:-.8s"/>
+              <path class="cable baja" d="M150 58C140 80 128 92 118 100" style="animation-delay:-.4s"/>
+              <rect x="0" y="118" width="200" height="82" fill="#414042"/>
+              <path d="M0 140h200M0 162h200M0 184h200" stroke="#5a595b" stroke-width="1.5" stroke-dasharray="10 6"/>
+              <path d="M0 118h200" stroke="#E5F7F9" stroke-width="2"/>
+              <path class="raiz" d="M88 118V138H54V158"/>
+              <path class="raiz" d="M100 118V176" style="animation-delay:-.5s"/>
+              <path class="raiz" d="M112 118V144H146V164" style="animation-delay:-1s"/>
+              <g class="cristal"><path d="M46 158l8-10 8 10-8 12z" fill="#E5177E"/><path d="M54 148l8 10-8 12z" fill="#c2136a"/></g>
+              <g class="cristal" style="animation-delay:-1.2s"><path d="M92 176l8-9 8 9-8 11z" fill="#fff"/><path d="M100 167l8 9-8 11z" fill="#dfe3e6"/></g>
+              <g class="cristal" style="animation-delay:-2s"><path d="M138 164l8-10 8 10-8 12z" fill="#E5177E"/><path d="M146 154l8 10-8 12z" fill="#c2136a"/></g>
+              <g class="planta"><path d="M100 94C100 80 98 70 100 58" stroke="#E5F7F9" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                <path class="hoja" d="M100 72C88 72 80 64 78 54 90 54 98 60 100 72z" fill="#fff"/>
+                <path class="hoja h2" d="M100 64C112 64 122 56 124 44 110 44 102 52 100 64z" fill="#E5F7F9"/></g>
+              <g class="chip"><rect x="78" y="94" width="44" height="24" rx="3" fill="#414042" stroke="#fff" stroke-width="2.2"/>
+                <path d="M84 94v-5M92 94v-5M108 94v-5M116 94v-5M78 102h-5M78 110h-5M122 102h5M122 110h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="100" y="111" text-anchor="middle" font-family="Encode Sans,sans-serif" font-weight="800" font-size="13" fill="#fff">IA</text></g>
+            </g>
+            <circle cx="100" cy="100" r="96" fill="none" stroke="#414042" stroke-width="4"/>
+          </svg>
+        </div>
+        <svg class="rayos" id="rayos" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <nav class="salas" id="salas" aria-label="Salas de recursos"></nav>
+      </div>
+    </div>
+    <p class="pista">La «nube» tiene raíces<i>Cables, chips, minerales, agua y energía: la materialidad de la inteligencia artificial</i></p>
+  </div>
+
+  <div class="col der">
+    <a class="cartel" style="--d:.25s" href="https://profemonycabral.github.io/juegoseai/mision.html" target="_blank" rel="noopener"><b>Jugar: misiones <span class="flecha">→</span></b><small>la materialidad de Internet, en grupos</small></a>
+    <a class="cartel" style="--d:.4s" href="https://padlet.com/etrgbermudez/cultura-digital-y-eai-desafios-de-la-materialidad-de-la-ia-s026ih3ebj2ac3oern0n" target="_blank" rel="noopener"><b>Padlet del taller <span class="flecha">→</span></b><small>cada encuentro y cada momento</small></a>
+  </div>
+</div>
+
+<style>
+#sala{display:none;padding:18px 0 64px}
+body.modo-sala #sala{display:block}
+.panel-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--celeste);padding-bottom:14px;margin-bottom:26px}
+.panel-cab .foto{width:84px;height:84px;border-radius:50%;border:4px solid var(--gris);object-fit:cover;flex:0 0 auto}
+.panel-cab .tit{display:flex;gap:18px;align-items:center;flex:1 1 400px}
+.panel-cab h2{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.12;color:var(--gris)}
+.panel-cab p{margin:6px 0 0;color:var(--gris-suave);max-width:70ch}
+.volver{font-weight:700;text-decoration:none;white-space:nowrap;border:2px solid var(--gris);border-radius:999px;padding:6px 14px;color:var(--gris);transition:background .2s,color .2s}
+.volver:hover{background:var(--gris);color:#fff}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+.filtros button{font:inherit;font-size:14px;font-weight:600;border:2px solid var(--linea);background:#fff;color:var(--gris);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px;transition:border-color .2s,background .2s,transform .15s}
+.filtros button:hover{border-color:var(--celeste);transform:translateY(-2px)}
+.filtros button[aria-pressed=true]{background:var(--gris);border-color:var(--gris);color:#fff}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.tarjeta{border:2px solid var(--linea);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;background:#fff;transition:border-color .2s,transform .2s,box-shadow .2s;animation:sube .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
+.tarjeta:hover{border-color:var(--celeste);transform:translateY(-5px);box-shadow:0 10px 0 var(--celeste-claro)}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+.tarjeta .tipo{align-self:flex-start;font-size:12px;font-weight:700;color:var(--celeste-osc);background:var(--celeste-claro);border-radius:6px;padding:2px 8px}
+.tarjeta h3{margin:0;font-size:17px;line-height:1.3}
+.tarjeta h3 a{color:var(--gris);text-decoration:none}
+.tarjeta h3 a::after{content:" ↗";color:var(--magenta)}
+.tarjeta h3 a:hover{color:var(--celeste-osc);text-decoration:underline}
+.tarjeta p{margin:0;font-size:15px;color:var(--gris-suave)}
+.tarjeta .pie{margin-top:auto;font-size:13px;color:var(--gris-suave);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding-top:4px}
+.vacio{padding:28px;border:2px dashed var(--linea);border-radius:14px;text-align:center;color:var(--gris-suave)}
+.texto{max-width:78ch}
+.texto h3,.subt{font-size:20px;margin:28px 0 8px}
+.texto li{margin:4px 0}
+.ejes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:10px}
+.eje{border-top:5px solid var(--celeste);background:#f7f9fa;border-radius:0 0 12px 12px;padding:6px 16px 10px;transition:transform .2s}
+.eje:hover{transform:translateY(-4px)}
+.eje:nth-child(2){border-top-color:var(--gris)}.eje:nth-child(3){border-top-color:var(--magenta)}
+.eje h4{margin:10px 0 6px;font-size:17px}
+.eje ul{margin:0;padding-left:1.1em;font-size:15.5px}
+.recorrido{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.recorrido a{display:flex;gap:14px;align-items:center;border:2px solid var(--linea);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--gris);transition:border-color .2s,transform .2s}
+.recorrido a:hover{border-color:var(--celeste);transform:translateX(6px)}
+.recorrido b{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--celeste);color:#fff;display:grid;place-items:center}
+.consignas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.consignas>div{border:2px solid var(--linea);border-radius:14px;padding:18px 20px;transition:border-color .2s}
+.consignas>div:hover{border-color:var(--celeste)}
+.consignas h3{margin:10px 0 6px;font-size:19px}
+.etiqueta{display:inline-block;background:var(--magenta);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px}
+.conflictos{display:grid;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.conflictos li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 18px;border-bottom:1px solid var(--linea);padding:10px 0}
+.conflictos b{color:var(--celeste-osc)}
+.conflictos small{grid-column:2;color:var(--gris-suave);font-size:14px}
+@media(max-width:600px){.conflictos li{grid-template-columns:1fr}.conflictos small{grid-column:1}}
+.biblio{list-style:none;padding:0;margin:0;columns:380px 2;column-gap:48px}
+.biblio li{break-inside:avoid;padding-left:2em;text-indent:-2em;margin:0 0 14px;font-size:15.5px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.galeria figure{margin:0;border:2px solid var(--linea);border-radius:12px;overflow:hidden;background:#fff;transition:transform .25s,border-color .25s;animation:sube .5s both;animation-delay:calc(var(--i,0) * 60ms)}
+.galeria figure:hover{transform:translateY(-5px);border-color:var(--celeste)}
+.galeria .marco{overflow:hidden}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s}
+.galeria figure:hover img{transform:scale(1.06)}
+.galeria figcaption{padding:10px 12px;font-size:14.5px}
+.galeria figcaption small{display:block;color:var(--gris-suave);font-size:13px;margin-top:4px}
+.aviso{font-size:14.5px;color:var(--gris-suave);background:#f7f9fa;border-left:4px solid var(--celeste);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 20px}
+</style>
+<section id="sala" aria-live="polite">
+  <div class="wrap" id="panel"></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--gris);color:#fff;padding:20px 0;font-size:14px}
+footer a{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Desafíos de la materialidad de la IA · Cultura Digital · CIIE · Dirección de Formación Docente Permanente · DGCyE, Provincia de Buenos Aires</span>
+    <span>Fotografías: Wikimedia Commons (créditos en la <a href="#galeria">galería</a>)</span>
+  </div>
+</footer>
+
+<template id="t-propuesta">
+  <div class="texto">
+    <p>El taller invita a explorar la materialidad de la inteligencia artificial y su impacto en nuestro hábitat, desmitificando la idea de «la nube» como algo inmaterial. Recorremos la infraestructura física de la red (cables submarinos, satélites y centros de datos) y las cadenas globales de extracción, fabricación, trabajo humano invisible y descarte que la sostienen.</p>
+    <p>Se inscribe en la Ley Nacional 27.621 de Educación Ambiental Integral, que exige revisar críticamente los discursos que circulan dentro y fuera de la escuela sobre las tecnologías digitales y su impacto en el ambiente. La IA no es «solo» una herramienta: es un «mundoambiente» (Costa, 2021) que consume naturaleza y produce sociedad.</p>
+    <p><b>Área:</b> Cultura digital. <b>Destinatarios:</b> docentes de todos los niveles y modalidades. <b>Modalidad:</b> presencial, en tres encuentros.</p>
+    <h3>Objetivos</h3>
+    <ol>
+      <li>Problematizar las representaciones que conciben a Internet y a la IA como fenómenos inmateriales, neutros o autónomos.</li>
+      <li>Revisar críticamente las prácticas escolares de educación ambiental centradas en la acción individual y conceptualizar la transversalidad de la EAI.</li>
+      <li>Analizar la huella ambiental y social de la infraestructura digital a lo largo de su ciclo de vida, en el marco del Tecnoceno.</li>
+      <li>Interpretar los conflictos socioambientales de la cultura digital en Argentina y América Latina desde la Res. CFE 455/23 y la Ley 27.621.</li>
+      <li>Reflexionar sobre el consumo digital cotidiano, la soberanía tecnológica, la justicia ambiental y la pedagogía del cuidado.</li>
+      <li>Experimentar estrategias transferibles al aula: mapeo, cartografías, análisis de casos, Teatro Imagen y juegos interactivos.</li>
+      <li>Diseñar propuestas de enseñanza situadas que integren la Cultura Digital con la EAI, incluido el uso de la IA para producir juegos y recursos.</li>
+    </ol>
+    <h3>Contenidos en tres ejes</h3>
+  </div>
+  <div class="ejes">
+    <div class="eje"><h4>1. La trastienda material de la IA</h4><ul><li>La «nube» como infraestructura física</li><li>La IA como metatecnología y «mundoambiente» (Costa, 2021)</li><li>Geología de los medios (Parikka, 2021)</li><li>Trabajo humano invisible y obsolescencia programada</li></ul></div>
+    <div class="eje"><h4>2. Impactos y huellas en el Tecnoceno</h4><ul><li>El Tecnoceno frente al Antropoceno</li><li>Huellas de carbono, agua, energía y residuos electrónicos</li><li>Problema ambiental y conflicto ambiental</li><li>Análisis de casos y preguntas problematizadoras</li></ul></div>
+    <div class="eje"><h4>3. EAI y ética en la Cultura Digital</h4><ul><li>Ley 27.621 y Res. CFE 455/23</li><li>Justicia ambiental, soberanía tecnológica y pedagogía del cuidado</li><li>Conflictos situados: litio, centros de datos, residuos electrónicos</li><li>La IA como asistente para crear juegos interactivos</li></ul></div>
+  </div>
+  <h3 class="subt" style="margin-top:30px">El recorrido</h3>
+  <ul class="recorrido">
+    <li><a href="#e1"><b>1</b><span>Educación Ambiental Integral: pedagogía del cuidado para la justicia ambiental</span></a></li>
+    <li><a href="#e2"><b>2</b><span>La materialidad de la red y las huellas del Tecnoceno</span></a></li>
+    <li><a href="#e3"><b>3</b><span>Conflictos situados, soberanía tecnológica y producción didáctica</span></a></li>
+  </ul>
+</template>
+
+<template id="t-consignas">
+  <div class="consignas">
+    <div><span class="etiqueta">Encuentro 1</span><h3>Teatro Imagen</h3><p>En grupos, elaborar con el cuerpo una imagen o dramatización breve sobre el conflicto ambiental trabajado.</p><ul><li>«Instante de ver»: ¿dónde ocurre la escena? ¿Qué está aconteciendo? ¿Cómo aparece el conflicto ambiental?</li><li>¿Qué les gustaría modificar? ¿Cómo podríamos intervenir desde la EAI para lograr esa transformación?</li></ul></div>
+    <div><span class="etiqueta">Encuentro 2</span><h3>¿Por dónde viaja un mensaje de WhatsApp?</h3><p>Cada grupo grafica «un mapa» del recorrido de un mensaje desde que se envía hasta que llega. Al final del encuentro vuelve a sus mapas y los interviene con lo analizado.</p></div>
+    <div><span class="etiqueta">Entre encuentros</span><h3>Actividad no presencial</h3><p>Buscar y traer información sobre un conflicto ambiental vinculado a la infraestructura digital en su distrito o región. Se puede ampliar al territorio argentino o latinoamericano.</p></div>
+    <div><span class="etiqueta">Encuentro 3</span><h3>Cartografía de la Cultura Digital local</h3><ul><li>¿Qué dispositivos se usan? ¿Dónde se fabricaron?</li><li>¿Dónde terminarán cuando se desechen? ¿Existen políticas de desechos en la zona?</li><li>¿Qué energía alimenta las conexiones? ¿Se identificaron conflictos locales?</li></ul></div>
+  </div>
+  <h3 class="subt">Cinco conflictos de la cultura digital</h3>
+  <ul class="conflictos">
+    <li><b>Minerales y extractivismo</b><span>¿Qué lugar ocupan nuestros territorios en la economía global de las tecnologías digitales?</span><small>Biodiversidad · Cambio climático y transiciones energéticas justas</small></li>
+    <li><b>Energía y centros de datos</b><span>¿Podemos pensar el desarrollo de la IA sin considerar sus requerimientos energéticos y materiales?</span><small>Cambio climático y transiciones energéticas justas</small></li>
+    <li><b>Agua y territorio</b><span>¿Qué sucede cuando una infraestructura tecnológica se instala en una región con escasez hídrica?</span><small>Derecho humano al agua · Alimentación y soberanía alimentaria</small></li>
+    <li><b>Residuos electrónicos</b><span>¿Es posible pensar otros ciclos de consumo y reemplazo?</span><small>Residuos, consumo y cultura del descarte</small></li>
+    <li><b>Trabajo en plataformas</b><span>¿Qué condiciones laborales sostienen la inmediatez y los bajos costos de los servicios digitales?</span><small>Residuos, consumo y cultura del descarte</small></li>
+  </ul>
+</template>
+
+<template id="t-biblio">
+  <h3 class="subt" style="margin-top:0">Para las y los cursantes</h3>
+  <ul class="biblio">
+    <li>Costa, F. (2021). <em>Tecnoceno. Algoritmos, biohackers y nuevas formas de vida</em>. Taurus.</li>
+    <li>Crawford, K. (2022). <em>Atlas de inteligencia artificial. Poder, política y costos planetarios</em>. Fondo de Cultura Económica.</li>
+    <li>Educ.ar. (2024). <em>La materialidad de la inteligencia artificial y su costo ambiental</em>. <a href="https://www.educ.ar/recursos/159115/la-materialidad-de-la-inteligencia-artificial-y-su-costo-amb">educ.ar</a></li>
+    <li>Ley 27.621 de 2021. Ley para la Implementación de la Educación Ambiental Integral en la República Argentina.</li>
+  </ul>
+  <h3 class="subt">Para las y los formadores</h3>
+  <ul class="biblio">
+    <li>Francisco. (2015). <em>Laudato si’: Sobre el cuidado de la casa común</em> [Carta encíclica]. La Santa Sede.</li>
+    <li>Parikka, J. (2021). <em>Una geología de los medios</em> (M. Gonnet, Trad.). Caja Negra.</li>
+    <li>Zukerfeld, M. (2014). Todo lo que usted quiso saber sobre Internet pero nunca se atrevió a googlear. <em>Hipertextos, 1</em>(2), 64–103.</li>
+  </ul>
+  <h3 class="subt">Encuentro 1 · EAI y conflictos ambientales</h3>
+  <ul class="biblio">
+    <li>Garelli, F., Mateyca, C., Mordeglia, C. y Cordero, S. (2021). Pasar las cosas por el cuerpo siempre es distinto a ponerlo en palabras ¿no?: Educación en salud, interculturalidad y teatro del oprimido. <em>Ciência &amp; Educação (Bauru), 27</em>, e21045.</li>
+    <li>Iribarren, L., Guerrero Tamayo, K., Garelli, F. y Dumrauf, A. (2022). Pedagogías del conflicto ambiental: Aportes desde una experiencia participativa de formación docente en un territorio en disputa. <em>Praxis Educativa, 26</em>(1).</li>
+    <li>Merlinsky, G. et al. (2018). <em>Defender lo común: Qué podemos aprender de los conflictos ambientales</em>. Instituto de Investigaciones Gino Germani, UBA.</li>
+    <li>Ministerio de Educación de la Nación. (2023). <em>EAI: Desafíos de la educación ambiental integral en la escuela secundaria</em>.</li>
+    <li>Ministerio de Educación de la Nación. (2023). <em>EAI: Desafíos de la educación ambiental integral en la escuela primaria</em>.</li>
+  </ul>
+</template>
+
+<script>
+{
+const IC = {
+  play:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linejoin="round"><rect x="8" y="14" width="48" height="36" rx="6"/><path d="M27 24v16l13-8z" fill="#007f8f"/></svg>',
+  mapa:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linejoin="round"><path d="M8 16l16-6 16 6 16-6v38l-16 6-16-6-16 6z"/><path d="M24 10v38M40 16v38"/></svg>',
+  juego:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22h28c7 0 10 6 10 14s-2 14-8 14c-5 0-7-6-10-6H26c-3 0-5 6-10 6-6 0-8-6-8-14s3-14 10-14z"/><path d="M20 32v8M16 36h8"/><circle cx="42" cy="34" r="1.5" fill="#007f8f"/><circle cx="48" cy="38" r="1.5" fill="#007f8f"/></svg>',
+  libro:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linejoin="round"><path d="M32 16c-6-4-14-5-22-4v36c8-1 16 0 22 4 6-4 14-5 22-4V12c-8-1-16 0-22 4zM32 16v36"/></svg>',
+  diapo:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="48" height="32" rx="4"/><path d="M32 42v10M22 54h20M18 34l8-10 6 6 8-10 6 14"/></svg>',
+  lista:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="36" height="46" rx="4"/><path d="M22 22h20M22 32h20M22 42h12"/></svg>',
+  biblio:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52V14M20 52V10M28 52V16"/><path d="M36 50l8-38 10 2-8 38z"/><path d="M8 54h48"/></svg>',
+  puerta:'<svg viewBox="0 0 80 110"><path d="M10 110V30a30 30 0 0 1 60 0v80z" fill="#414042"/><path d="M18 110V32a22 22 0 0 1 44 0v78z" fill="#00AEC3"/><path d="M40 10v100" stroke="#fff" stroke-width="3"/></svg>'
+};
+const FOTO = {salinas:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Salinas_Grandes_%28Jujuy_and_Salta%29_02.jpg/960px-Salinas_Grandes_%28Jujuy_and_Salta%29_02.jpg',cables:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/1901_Eastern_Telegraph_cables.png/960px-1901_Eastern_Telegraph_cables.png',atacama:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Salar_de_Atacama_-_Chile.jpg/960px-Salar_de_Atacama_-_Chile.jpg',piletas:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Salinas_grandes-piletas.jpg/960px-Salinas_grandes-piletas.jpg',servidores:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_%2822370909788%29.jpg/960px-Datacenter_Server_Racks_%2822370909788%29.jpg',residuos:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Ewaste-pile.jpg/960px-Ewaste-pile.jpg',placa:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Portable_AM_FM_radio_inside_macro_0727_01.JPG/960px-Portable_AM_FM_radio_inside_macro_0727_01.JPG'};
+
+const SALAS = [
+  {id:"propuesta",t:"La propuesta",d:"Por qué este taller, objetivos, ejes de contenido y recorrido.",foto:"placa",c:"c1",txt:"t-propuesta",sinLista:true},
+  {id:"e1",t:"Encuentro 1",d:"Educación Ambiental Integral: pedagogía del cuidado para la justicia ambiental. De sentipensar el ambiente desde Latinoamérica a los conflictos ambientales y el Teatro Imagen.",foto:"salinas",c:"c2"},
+  {id:"e2",t:"Encuentro 2",d:"La materialidad de la red y las huellas del Tecnoceno: cables submarinos, satélites, centros de datos y trabajo humano invisible.",foto:"cables",c:"c1"},
+  {id:"e3",t:"Encuentro 3",d:"Conflictos situados, soberanía tecnológica y producción didáctica: casos de Argentina y América Latina, cartografía local y juegos con IA.",foto:"atacama",c:"c4"},
+  {id:"casos",t:"Casos situados",d:"Litio en el NOA, centros de datos en la Patagonia y baterías en Maschwitz: conflictos para analizar con los ejes y núcleos de la EAI.",foto:"piletas",c:"c3"},
+  {id:"centros",t:"Centros de datos",d:"Agua, energía y territorio: la infraestructura que sostiene a la IA en América Latina y Argentina.",foto:"servidores",c:"c2"},
+  {id:"minerales",t:"Minerales y residuos",d:"De la extracción del litio al descarte de los dispositivos.",foto:"residuos",c:"c4"},
+  {id:"videos",t:"Videos",d:"Para mirar en el encuentro y conversar después.",ic:"play",c:"c1"},
+  {id:"mapas",t:"Mapas y cartografías",d:"Cables submarinos, satélites y cartografías de Internet.",ic:"mapa",c:"c3"},
+  {id:"juegos",t:"Juegos con IA",d:"Ejemplos y guía para crear juegos educativos en un solo archivo HTML.",ic:"juego",c:"c2"},
+  {id:"lecturas",t:"Lecturas y documentos",d:"Artículos, libros y documentos marco para construir herramientas de análisis.",ic:"libro",c:"c4"},
+  {id:"presentaciones",t:"Presentaciones",d:"Las diapositivas de cada encuentro.",ic:"diapo",c:"c1"},
+  {id:"consignas",t:"Consignas y actividades",d:"Las actividades centrales de cada encuentro y los cinco conflictos de la cultura digital.",ic:"lista",c:"c3",txt:"t-consignas",sinLista:true},
+  {id:"biblio",t:"Bibliografía",d:"Referencias del taller en normas APA.",ic:"biblio",c:"c2",txt:"t-biblio",sinLista:true},
+  {id:"galeria",t:"Galería de imágenes",d:"Siete fotografías para conversar sobre la materialidad de lo digital.",foto:"atacama",c:"c4",galeria:true},
+  {id:"todos",t:"Todos los recursos",d:"Todos los recursos del taller en una sola vista.",ic:"puerta",c:"c1",puerta:true}
+];
+const ENC = {e1:"Encuentro 1",e2:"Encuentro 2",e3:"Encuentro 3"};
+
+/* título, enlace, tipo, descripción, salas */
+const R = [
+  ["Latinoamérica · video","https://www.youtube.com/watch?v=DkFJE8ZdeG8","Video","Para sentipensar el ambiente desde Latinoamérica: miramos juntas y juntos el video de la canción.",["e1","videos"]],
+  ["Diapositivas del Encuentro 1","https://docs.google.com/presentation/d/1hkTMZy1_8d6pFn0rN-g4GXKUPIRAgLUErK_khazJ_hg/edit?usp=sharing","Presentación","Nociones básicas de EAI: Ley 27.621, Documento Marco y Res. CFE 455/23.",["e1","presentaciones"]],
+  ["Documento Marco de EAI","https://www.educ.ar/recursos/158587/documento-marco-del-programa-de-educacion-ambiental-integral","Documento","Ejes transversales, núcleos temáticos y dimensiones de la Educación Ambiental Integral.",["e1","lecturas"]],
+  ["Carpeta de casos de conflicto ambiental","https://drive.google.com/drive/folders/1DheMOUK91xh1LVoZEAzh_AlxGk35E7Y3","Caso","Cinco casos emblemáticos para analizar en grupos de 4 a 6 integrantes.",["e1","casos"]],
+  ["Garelli et al. (2021) · teatro del oprimido","https://www.scielo.br/j/ciedu/a/TtVRfvqsvkyzSYp883WV6qD/","Lectura","Educación en salud, interculturalidad y teatro del oprimido: aportes para el Teatro Imagen.",["e1","lecturas"]],
+  ["Iribarren et al. (2022) · pedagogías del conflicto ambiental","http://www.scielo.org.ar/pdf/praxis/v26n1/2313-934X-praxis-26-1-0029.pdf","Lectura","Una experiencia participativa de formación docente en un territorio en disputa.",["e1","lecturas"]],
+  ["Defender lo común (Merlinsky et al., 2018)","http://geaiigg.sociales.uba.ar/libro-cuadernillo-gea/","Lectura","Qué podemos aprender de los conflictos ambientales.",["e1","lecturas"]],
+  ["EAI en la escuela secundaria","https://www.educ.ar/recursos/159045/desafios-de-la-educacion-ambiental-integral-en-la-escuela-se","Documento","Desafíos de la educación ambiental integral en la escuela secundaria (Ministerio de Educación, 2023).",["e1","lecturas"]],
+  ["EAI en la escuela primaria","http://www.bnm.me.gov.ar/giga1/documentos/EL008445.pdf","Documento","Desafíos de la educación ambiental integral en la escuela primaria (Ministerio de Educación, 2023).",["e1","lecturas"]],
+  ["Ley 27.621 de Educación Ambiental Integral","https://www.argentina.gob.ar/normativa/nacional/ley-27621-350594/texto","Documento","El texto completo de la ley.",["e1","lecturas"]],
+
+  ["La materialidad de Internet · presentación","https://docs.google.com/presentation/d/1HShsVNvGlSAYS9u35d8L0-1Wh36oxG19/edit?usp=sharing&ouid=114625923103674474528&rtpof=true&sd=true","Presentación","Recorrido audiovisual guiado por la formadora o el formador.",["e2","presentaciones"]],
+  ["Submarine Cable Map","https://www.submarinecablemap.com","Mapa","Mapa interactivo de los cables submarinos de fibra óptica por donde viaja la mayor parte del tráfico internacional de datos.",["e2","mapas"]],
+  ["Animación de cables submarinos","https://youtu.be/6dkiqJ_IZGw","Video","Cómo crecieron los tendidos desde los primeros cables telegráficos de la década de 1850.",["e2","videos","mapas"]],
+  ["Animación de cables submarinos · versión 1","https://x.com/tylermorganwall/status/1440669533157556227","Video","Otra animación de la red de cables submarinos.",["e2","videos"]],
+  ["Cómo funciona internet: los cables submarinos que conectan al mundo","https://youtu.be/u1xxZ8r2rRc","Video","Documenta la infraestructura que implica el tendido de los cables.",["e2","videos"]],
+  ["Starlink: lanzamientos de satélites","https://starwalk.space/es/news/spacex-starlink-satellites-night-sky-visibility-guide","Mapa","El sitio Starwalk publica los lanzamientos de satélites de Starlink y se actualiza a diario.",["e2","mapas"]],
+  ["Milagros Miceli: el trabajo humano que sostiene a la IA","https://youtu.be/YhwlK1o11aY","Video","El trabajo invisible que hace posible la IA: etiquetado de datos y moderación de contenidos.",["e2","videos"]],
+  ["La materialidad de la IA y su costo ambiental","https://www.educ.ar/recursos/159115/la-materialidad-de-la-inteligencia-artificial-y-su-costo-amb","Lectura","Electricidad, agua, emisiones y extracción de recursos detrás de la «nube».",["e2","lecturas","centros"]],
+  ["Infografía: Cartografía de la inteligencia artificial","https://www.educ.ar/uploads/resources/images/taller-estampa_20240909201654.png","Infografía","Infografía de educ.ar para recorrer la cadena material de la IA.",["e2","lecturas","mapas"]],
+  ["¿Por dónde viaja un mensaje de WhatsApp?","https://www.youtube.com/watch?v=4BacZ0vubX0","Video","Para revisitar los mapas de ideas previas y sistematizar.",["e2","videos"]],
+  ["El impacto ambiental y material de la Cultura Digital","https://docs.google.com/presentation/d/1nGEst23ie6dPLg54yaAuGckPYIdznwFb/edit?usp=sharing&ouid=114625923103674474528&rtpof=true&sd=true","Presentación","Tecnoceno, mundoambiente, geología de los medios y cinco conflictos de la cultura digital.",["e2","presentaciones","minerales"]],
+  ["Cartografías de Internet","https://www.cartografiasdainternet.org/","Mapa","Sitio para recorrer la infraestructura de Internet (en portugués).",["e2","mapas"]],
+  ["Cartografías de Internet · versión en español","https://drive.google.com/file/d/1u18AEk7BDEqrkrFJPzEq27PB76MufDU2/view?usp=sharing","Mapa","Versión descargable e imprimible.",["e2","mapas"]],
+  ["Juego de misiones: la materialidad de Internet","https://profemonycabral.github.io/juegoseai/mision.html","Juego","El recorrido del encuentro planteado como misiones para grupos.",["e2","juegos"]],
+  ["Zukerfeld (2014) · Todo lo que usted quiso saber sobre Internet","https://drive.google.com/file/d/15haxpg3WZhAOF4UB8Qzr-VkmmM6RutxX/view?usp=sharing","Lectura","Para sistematizar el recorrido de un mensaje por la red.",["e2","lecturas"]],
+
+  ["Diapositivas del Encuentro 3","https://docs.google.com/presentation/d/1LOgH6pf71ZmPxYetCJh0sdRmPFFqkPZv/edit?usp=drive_link&ouid=114625923103674474528&rtpof=true&sd=true","Presentación","Huellas y conflictos: casos, cartografía y propuestas de enseñanza.",["e3","presentaciones"]],
+  ["Casos locales para la cartografía colectiva","https://docs.google.com/document/d/1k6xOxv8oQsSITt2aQcysq9KI-f06vAhV/edit?usp=sharing&ouid=114625923103674474528&rtpof=true&sd=true","Caso","Casos del territorio para el mapeo de la Cultura Digital local.",["e3","casos"]],
+  ["IA: crecen los conflictos alrededor de los centros de datos","https://let.iiec.unam.mx/node/5820","Nota","Panorama de los conflictos por centros de datos (IIEc-UNAM).",["e3","centros","casos"]],
+  ["Data centers en América Latina","https://chequeado.com/investigaciones/data-centers-en-america-latina-por-que-las-promesas-de-las-big-techs-no-coinciden-con-la-evidencia/","Nota","Por qué las promesas de las grandes tecnológicas no coinciden con la evidencia (Chequeado).",["e3","centros"]],
+  ["Mega data centers de IA y el «Súper RIGI»","https://chequeado.com/el-explicador/mega-data-centers-de-ia-que-propone-el-super-rigi-y-como-otros-paises-buscan-atraer-estas-inversiones/","Nota","Qué propone y cómo otros países buscan atraer estas inversiones (Chequeado).",["e3","centros"]],
+  ["Mega data centers en la Patagonia","https://chequeado.com/investigaciones/mega-data-centers-en-la-patagonia-promesas-millonarias-y-alerta-por-la-falta-de-regulacion/","Caso","Promesas millonarias y alerta por la falta de regulación (Chequeado).",["e3","centros","casos"]],
+  ["Mega data center en Chubut","https://chequeado.com/investigaciones/mega-data-center-en-chubut-anuncio-millonario-y-falta-de-informacion-sobre-el-consumo-de-agua-y-el-impacto-ambiental/","Caso","Anuncio millonario y falta de información sobre el consumo de agua (Chequeado).",["e3","centros","casos"]],
+  ["Litio en el Salar del Hombre Muerto (Catamarca)","https://economiasustentable.com/noticias/el-boom-del-litio-suma-otra-planta-mientras-crecen-las-denuncias-por-el-impacto-sobre-el-agua-en-catamarca","Caso","Denuncias por el impacto sobre el agua en Catamarca.",["e3","casos","minerales"]],
+  ["Salinas Grandes / Laguna de Guayatayoc (Jujuy-Salta)","https://www.infobae.com/judiciales/2025/10/16/la-corte-suprema-resolvio-intervenir-en-un-conflicto-por-la-explotacion-de-litio-y-borato-en-salinas-grandes/","Caso","La Corte Suprema y el conflicto por la explotación de litio y borato.",["e3","casos","minerales"]],
+  ["Tres Quebradas / Fiambalá (Catamarca)","https://www.eldestapeweb.com/politica/conflicto-por-la-mineria-en-fiambala-advierten-que-jalil-abre-la-puerta-para-el-saqueo-202642915224","Caso","Conflicto por la minería en Fiambalá.",["e3","casos","minerales"]],
+  ["Puna de Atacama / Los Andes (Salta)","https://elruido.org/litio-en-argentina-salta-abandona-su-mayor-area-protegida-mientras-las-mineras-avanzan/","Caso","Una reserva provincial desafectada mientras avanza la minería.",["e3","casos","minerales"]],
+  ["Planta de baterías de litio en Ingeniero Maschwitz","https://lapoliticambiental.com.ar/contenido/8472/buenos-aires-tras-las-movilizaciones-vecinales-el-intendente-sujarchuk-freno-por","Caso","Movilizaciones vecinales y suspensión de las obras en Escobar.",["e3","casos","minerales"]],
+  ["Maschwitz: más de 4.000 firmas contra la planta","https://www.ocmal.org/mas-de-4-000-firmas-contra-la-radicacion-de-una-planta-de-baterias-de-litio-en-maschwitz/","Nota","Observatorio de Conflictos Mineros de América Latina.",["e3","casos"]],
+  ["Maschwitz: vecinos marcharon contra la planta","https://elconurbano.com.ar/maschwitz-unos-500-vecinos-marcharon-contra-la-planta-de-baterias-de-litio/85165/","Nota","Cobertura de la movilización vecinal.",["e3","casos"]],
+  ["Juegos interactivos con IA · presentación","https://docs.google.com/presentation/u/0/d/1TOqX3jBqCEuAWftHAUrUdbp0GxxhsvBn/edit","Presentación","Juegos de ejemplo con su prompt y sus características.",["e3","juegos","presentaciones"]],
+  ["Guía para desarrollar juegos educativos con IA","https://docs.google.com/document/d/1wWXten-LJSQyuwKBNyj1FXXSNUNSRRJB/edit?usp=sharing&ouid=114625923103674474528&rtpof=true&sd=true","Juego","Paso a paso para crear un juego en un solo archivo HTML.",["e3","juegos"]],
+  ["Juego: trivia","https://profemonycabral.github.io/juegoseai/trivia/","Juego","Ejemplo de trivia sobre los temas del taller.",["e3","juegos"]],
+  ["Juego: aventura narrativa","https://profemonycabral.github.io/juegoseai/aventura.html","Juego","Ejemplo de «elige tu propia aventura».",["e3","juegos"]],
+  ["Juego: arrastrar y soltar","https://profemonycabral.github.io/juegoseai/draganddrop.html","Juego","Ejemplo de clasificación con arrastrar y soltar.",["e3","juegos"]],
+  ["Juego: memotest","https://profemonycabral.github.io/juegoseai/memotest.html","Juego","Ejemplo de memotest conceptual.",["e3","juegos"]],
+  ["Juego: verdadero o falso","https://profemonycabral.github.io/juegoseai/vof.html","Juego","Ejemplo de verdadero o falso contrarreloj.",["e3","juegos"]],
+
+  ["Costa (2021) · Tecnoceno","https://drive.google.com/file/d/1yStX8mVXULa5q8hoUY4ylmQX4hYrEXiB/view?usp=drive_link","Libro","Algoritmos, biohackers y nuevas formas de vida.",["lecturas"]],
+  ["Crawford (2022) · Atlas de inteligencia artificial","https://drive.google.com/file/d/19Jhztvp4K_EUamm3NO5k0yNofAlH_tNg/view?usp=drive_link","Libro","Poder, política y costos planetarios.",["lecturas","minerales"]],
+  ["Parikka (2021) · Una geología de los medios","https://drive.google.com/file/d/1axzFeCSrbnv4BM_xUgNbZQGc1mYl7Ddf/view?usp=sharing","Libro","La materialidad de los medios, de los minerales a los residuos.",["lecturas","minerales"]],
+  ["Laudato si’ (Francisco, 2015)","https://www.vatican.va/content/francesco/es/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html","Documento","Sobre el cuidado de la casa común.",["lecturas"]],
+  ["Padlet del taller","https://padlet.com/etrgbermudez/cultura-digital-y-eai-desafios-de-la-materialidad-de-la-ia-s026ih3ebj2ac3oern0n","Padlet","Cada encuentro y cada momento, con videos y bibliografía.",["e1","e2","e3"]]
+].map(([t,u,k,d,s])=>({t,u,k,d,s}));
+
+const FOTOS = [
+  {f:"salinas",alt:"Salinas Grandes, entre Jujuy y Salta",cr:"Bernard Gagnon · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Salinas_Grandes_(Jujuy_and_Salta)_02.jpg"},
+  {f:"piletas",alt:"Piletones de sal en Salinas Grandes",cr:"Gonzalo Rivero · CC BY-SA 3.0",u:"https://commons.wikimedia.org/wiki/File:Salinas_grandes-piletas.jpg"},
+  {f:"atacama",alt:"Piletas de evaporación de litio en el Salar de Atacama, vistas desde un satélite",cr:"Unión Europea, imágenes Copernicus Sentinel-2 · atribución",u:"https://commons.wikimedia.org/wiki/File:Salar_de_Atacama_-_Chile.jpg"},
+  {f:"servidores",alt:"Racks de servidores en un centro de datos",cr:"Carl Lender · CC BY 2.0",u:"https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg"},
+  {f:"cables",alt:"Mapa de 1901 con la red de cables telegráficos submarinos",cr:"Autor desconocido · dominio público",u:"https://commons.wikimedia.org/wiki/File:1901_Eastern_Telegraph_cables.png"},
+  {f:"placa",alt:"Placa de circuito impreso de una radio portátil",cr:"Mhzk1600 · CC BY-SA 3.0",u:"https://commons.wikimedia.org/wiki/File:Portable_AM_FM_radio_inside_macro_0727_01.JPG"},
+  {f:"residuos",alt:"Monitores y computadoras en desuso apilados",cr:"AvWijk · dominio público",u:"https://commons.wikimedia.org/wiki/File:Ewaste-pile.jpg"}
+];
+
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const dominio = u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const cuenta = s=>s.sinLista||s.galeria ? "" : (s.id==="todos" ? R.length : R.filter(r=>r.s.includes(s.id)).length);
+const vista = s=> s.foto ? `<img src="${FOTO[s.foto]}" alt="" loading="lazy">` : IC[s.ic];
+
+const N = SALAS.length;
+document.getElementById("salas").innerHTML = SALAS.map((s,i)=>{
+  const a=(i/N)*2*Math.PI-Math.PI/2, c=Math.cos(a), n=Math.sin(a);
+  const x=50+34*c, y=50+34*n;
+  const lado = i===0 ? "arriba" : c>0.25 ? "der" : c<-0.25 ? "izq" : "";
+  return `<a class="sala ${s.c} ${lado} ${s.puerta?"puerta":""}" href="#${s.id}" data-id="${s.id}" style="--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%;--d:${(0.15+i*0.05).toFixed(2)}s"><span class="vista">${vista(s)}<em class="num">${cuenta(s)}</em></span><span class="rotulo">${s.t}</span></a>`;
+}).join("");
+document.getElementById("rayos").innerHTML = SALAS.map((s,i)=>{
+  const a=(i/N)*2*Math.PI-Math.PI/2, c=Math.cos(a), n=Math.sin(a);
+  return `<line x1="${(50+10*c).toFixed(2)}" y1="${(50+10*n).toFixed(2)}" x2="${(50+29*c).toFixed(2)}" y2="${(50+29*n).toFixed(2)}" vector-effect="non-scaling-stroke" style="--d:${(0.1+i*0.05).toFixed(2)}s"/>`;
+}).join("");
+
+const panel = document.getElementById("panel");
+const q = document.getElementById("q");
+
+function tarjetas(lista){
+  if(!lista.length) return `<p class="vacio">No encontramos recursos con esa búsqueda. Probá con otra palabra.</p>`;
+  return `<ul class="tarjetas">${lista.map((r,i)=>{
+    const enc = r.s.map(x=>ENC[x]).filter(Boolean)[0] || "";
+    return `<li class="tarjeta" style="--i:${Math.min(i,14)}"><span class="tipo">${esc(r.k)}</span>
+      <h3><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a></h3>
+      <p>${esc(r.d)}</p>
+      <span class="pie"><span>${esc(dominio(r.u))}</span><span>${enc}</span></span></li>`;
+  }).join("")}</ul>`;
+}
+function filtros(lista){
+  const tipos=[...new Set(lista.map(r=>r.k))];
+  if(tipos.length<3) return "";
+  return `<div class="filtros" role="group" aria-label="Filtrar por tipo"><button type="button" aria-pressed="true" data-t="">Todos</button>${tipos.map(t=>`<button type="button" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+}
+const cab = (h,p,foto)=>`<div class="panel-cab"><div class="tit">${foto?`<img class="foto" src="${foto}" alt="">`:""}<div><h2>${h}</h2><p>${p}</p></div></div><a class="volver" href="#">← Volver al mundo</a></div>`;
+
+function mostrar(id){
+  const s = SALAS.find(x=>x.id===id);
+  let html = cab(esc(s.t), esc(s.d), s.foto?FOTO[s.foto]:"");
+  if(s.txt) html += document.getElementById(s.txt).innerHTML;
+  if(s.galeria){
+    html += `<p class="aviso">Fotografías de Wikimedia Commons, con sus autorías y licencias. Tocá el crédito para ver la fuente.</p><ul class="galeria">${FOTOS.map((f,i)=>`<li><figure style="--i:${i}"><div class="marco"><img src="${FOTO[f.f]}" alt="${esc(f.alt)}" loading="lazy"></div><figcaption>${esc(f.alt)}<small><a href="${f.u}" target="_blank" rel="noopener">${esc(f.cr)}</a></small></figcaption></figure></li>`).join("")}</ul>`;
+    panel.innerHTML = html; return;
+  }
+  if(s.sinLista){ panel.innerHTML = html; return; }
+  const lista = s.id==="todos" ? R : R.filter(r=>r.s.includes(s.id));
+  html += filtros(lista) + `<div id="lista">${tarjetas(lista)}</div>`;
+  panel.innerHTML = html;
+  panel.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{
+    panel.querySelectorAll(".filtros button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    const t=b.dataset.t;
+    document.getElementById("lista").innerHTML = tarjetas(t ? lista.filter(r=>r.k===t) : lista);
+  }));
+}
+
+function ruta(){
+  const id = location.hash.slice(1);
+  const hay = SALAS.some(x=>x.id===id);
+  if(q.value.trim()) return buscar();
+  document.body.classList.toggle("modo-sala", hay);
+  document.body.classList.toggle("inicio", !hay);
+  if(hay){ mostrar(id); document.title = SALAS.find(x=>x.id===id).t + " · Desafíos de la materialidad de la IA"; window.scrollTo(0,0); }
+  else document.title = "Desafíos de la materialidad de la IA · Recursos del taller · CIIE · DFDP";
+}
+function buscar(){
+  const t = norm(q.value.trim());
+  if(!t){ ruta(); return; }
+  document.body.classList.add("modo-sala"); document.body.classList.remove("inicio");
+  const lista = R.filter(r=>norm(r.t+" "+r.d+" "+r.k).includes(t));
+  panel.innerHTML = cab(`Resultados para «${esc(q.value.trim())}»`, `${lista.length} ${lista.length===1?"recurso":"recursos"} en todo el taller.`) + tarjetas(lista);
+}
+q.addEventListener("input", buscar);
+panel.addEventListener("click", e=>{ if(e.target.closest(".volver")){ q.value=""; } });
+addEventListener("hashchange", ()=>{ if(location.hash.length>1) q.value=""; ruta(); });
+addEventListener("claude:export", e=>e.detail?.setRows?.("#panel", R.map(r=>({"Recurso":r.t,"Tipo":r.k,"Descripción":r.d,"Enlace":r.u}))));
+ruta();
+}
+</script>
+</body>
+</html>
