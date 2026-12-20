@@ -105,7 +105,7 @@ a.cartel:hover .flecha{transform:translateX(5px)}
 .ilus .sol{animation:late2 6s ease-in-out infinite}
 @keyframes late2{50%{r:16px}}
 .salas{position:absolute;inset:0;z-index:2;pointer-events:none}
-.sala{pointer-events:auto;position:absolute;left:var(--x);top:var(--y);width:9%;transform:translate(-50%,-50%);animation:sale .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);display:block;text-decoration:none;color:var(--gris);transition:transform .2s}
+.sala{pointer-events:auto;position:absolute;left:var(--x);top:var(--y);width:10.5%;transform:translate(-50%,-50%);animation:sale .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);display:block;text-decoration:none;color:var(--gris);transition:transform .2s}
 .sala:hover,.sala:focus-visible{transform:translate(-50%,-50%) scale(1.12);z-index:5}
 @keyframes sale{from{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.25)}}
 .sala .vista{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:var(--celeste-claro);border:4px solid var(--gris);display:block;transition:border-color .2s,box-shadow .2s}
@@ -354,7 +354,7 @@ const IC = {
   biblio:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52V14M20 52V10M28 52V16"/><path d="M36 50l8-38 10 2-8 38z"/><path d="M8 54h48"/></svg>',
   puerta:'<svg viewBox="0 0 80 110"><path d="M10 110V30a30 30 0 0 1 60 0v80z" fill="#414042"/><path d="M18 110V32a22 22 0 0 1 44 0v78z" fill="#00AEC3"/><path d="M40 10v100" stroke="#fff" stroke-width="3"/></svg>'
 };
-const FOTO = {salinas:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Salinas_Grandes_%28Jujuy_and_Salta%29_02.jpg/960px-Salinas_Grandes_%28Jujuy_and_Salta%29_02.jpg',cables:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/1901_Eastern_Telegraph_cables.png/960px-1901_Eastern_Telegraph_cables.png',atacama:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Salar_de_Atacama_-_Chile.jpg/960px-Salar_de_Atacama_-_Chile.jpg',piletas:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Salinas_grandes-piletas.jpg/960px-Salinas_grandes-piletas.jpg',servidores:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_%2822370909788%29.jpg/960px-Datacenter_Server_Racks_%2822370909788%29.jpg',residuos:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Ewaste-pile.jpg/960px-Ewaste-pile.jpg',placa:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Portable_AM_FM_radio_inside_macro_0727_01.JPG/960px-Portable_AM_FM_radio_inside_macro_0727_01.JPG'};
+const FOTO = {salinas:'https://commons.wikimedia.org/wiki/Special:FilePath/Salinas_Grandes_(Jujuy_and_Salta)_02.jpg?width=800',cables:'https://commons.wikimedia.org/wiki/Special:FilePath/1901_Eastern_Telegraph_cables.png?width=800',atacama:'https://commons.wikimedia.org/wiki/Special:FilePath/Salar_de_Atacama_-_Chile.jpg?width=800',piletas:'https://commons.wikimedia.org/wiki/Special:FilePath/Salinas_grandes-piletas.jpg?width=800',servidores:'https://commons.wikimedia.org/wiki/Special:FilePath/Datacenter_Server_Racks_(22370909788).jpg?width=800',residuos:'https://commons.wikimedia.org/wiki/Special:FilePath/Ewaste-pile.jpg?width=800',placa:'https://commons.wikimedia.org/wiki/Special:FilePath/Portable_AM_FM_radio_inside_macro_0727_01.JPG?width=800',fibra:'https://commons.wikimedia.org/wiki/Special:FilePath/Fujikura_optic_fiber_at_Science_Museum.jpg?width=800',antena:'https://commons.wikimedia.org/wiki/Special:FilePath/Satellite_antenna_at_Wallops_Island,_Virginia_(2268-466).jpg?width=800',raspberry:'https://commons.wikimedia.org/wiki/Special:FilePath/Raspberry_Pi_4_Model_B_-_Top.jpg?width=800',biblioteca:'https://commons.wikimedia.org/wiki/Special:FilePath/Books_and_Bookshelves_in_Mansueto_Library.jpg?width=800',libros:'https://commons.wikimedia.org/wiki/Special:FilePath/Books_in_bookshelves_at_Bugiri_District_Public_Library,_Bugiri.jpg?width=800',bobina:'https://commons.wikimedia.org/wiki/Special:FilePath/Optical_fibre_cable_reel_Finland.jpg?width=800',chuquicamata:'https://commons.wikimedia.org/wiki/Special:FilePath/Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_121.JPG?width=800',baterias:'https://commons.wikimedia.org/wiki/Special:FilePath/18650_and_21700_lithium_ion_battery_cell.jpg?width=800',centinela:'https://commons.wikimedia.org/wiki/Special:FilePath/Centinela_mining_district_open_pits.jpg?width=800'};
 
 const SALAS = [
   {id:"propuesta",t:"La propuesta",d:"Por qué este taller, objetivos, ejes de contenido y recorrido.",foto:"placa",c:"c1",txt:"t-propuesta",sinLista:true},
@@ -364,15 +364,15 @@ const SALAS = [
   {id:"casos",t:"Casos situados",d:"Litio en el NOA, centros de datos en la Patagonia y baterías en Maschwitz: conflictos para analizar con los ejes y núcleos de la EAI.",foto:"piletas",c:"c3"},
   {id:"centros",t:"Centros de datos",d:"Agua, energía y territorio: la infraestructura que sostiene a la IA en América Latina y Argentina.",foto:"servidores",c:"c2"},
   {id:"minerales",t:"Minerales y residuos",d:"De la extracción del litio al descarte de los dispositivos.",foto:"residuos",c:"c4"},
-  {id:"videos",t:"Videos",d:"Para mirar en el encuentro y conversar después.",ic:"play",c:"c1"},
-  {id:"mapas",t:"Mapas y cartografías",d:"Cables submarinos, satélites y cartografías de Internet.",ic:"mapa",c:"c3"},
-  {id:"juegos",t:"Juegos con IA",d:"Ejemplos y guía para crear juegos educativos en un solo archivo HTML.",ic:"juego",c:"c2"},
-  {id:"lecturas",t:"Lecturas y documentos",d:"Artículos, libros y documentos marco para construir herramientas de análisis.",ic:"libro",c:"c4"},
-  {id:"presentaciones",t:"Presentaciones",d:"Las diapositivas de cada encuentro.",ic:"diapo",c:"c1"},
-  {id:"consignas",t:"Consignas y actividades",d:"Las actividades centrales de cada encuentro y los cinco conflictos de la cultura digital.",ic:"lista",c:"c3",txt:"t-consignas",sinLista:true},
-  {id:"biblio",t:"Bibliografía",d:"Referencias del taller en normas APA.",ic:"biblio",c:"c2",txt:"t-biblio",sinLista:true},
-  {id:"galeria",t:"Galería de imágenes",d:"Siete fotografías para conversar sobre la materialidad de lo digital.",foto:"atacama",c:"c4",galeria:true},
-  {id:"todos",t:"Todos los recursos",d:"Todos los recursos del taller en una sola vista.",ic:"puerta",c:"c1",puerta:true}
+  {id:"videos",t:"Videos",d:"Para mirar en el encuentro y conversar después.",foto:"fibra",c:"c1"},
+  {id:"mapas",t:"Mapas y cartografías",d:"Cables submarinos, satélites y cartografías de Internet.",foto:"antena",c:"c3"},
+  {id:"juegos",t:"Juegos con IA",d:"Ejemplos y guía para crear juegos educativos en un solo archivo HTML.",foto:"raspberry",c:"c2"},
+  {id:"lecturas",t:"Lecturas y documentos",d:"Artículos, libros y documentos marco para construir herramientas de análisis.",foto:"libros",c:"c4"},
+  {id:"presentaciones",t:"Presentaciones",d:"Las diapositivas de cada encuentro.",foto:"bobina",c:"c1"},
+  {id:"consignas",t:"Consignas y actividades",d:"Las actividades centrales de cada encuentro y los cinco conflictos de la cultura digital.",foto:"chuquicamata",c:"c3",txt:"t-consignas",sinLista:true},
+  {id:"biblio",t:"Bibliografía",d:"Referencias del taller en normas APA.",foto:"biblioteca",c:"c2",txt:"t-biblio",sinLista:true},
+  {id:"galeria",t:"Galería de imágenes",d:"Dieciséis fotografías para conversar sobre la materialidad de lo digital.",foto:"centinela",c:"c4",galeria:true},
+  {id:"todos",t:"Todos los recursos",d:"Todos los recursos del taller en una sola vista.",foto:"baterias",c:"c1"}
 ];
 const ENC = {e1:"Encuentro 1",e2:"Encuentro 2",e3:"Encuentro 3"};
 
@@ -441,7 +441,16 @@ const FOTOS = [
   {f:"servidores",alt:"Racks de servidores en un centro de datos",cr:"Carl Lender · CC BY 2.0",u:"https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg"},
   {f:"cables",alt:"Mapa de 1901 con la red de cables telegráficos submarinos",cr:"Autor desconocido · dominio público",u:"https://commons.wikimedia.org/wiki/File:1901_Eastern_Telegraph_cables.png"},
   {f:"placa",alt:"Placa de circuito impreso de una radio portátil",cr:"Mhzk1600 · CC BY-SA 3.0",u:"https://commons.wikimedia.org/wiki/File:Portable_AM_FM_radio_inside_macro_0727_01.JPG"},
-  {f:"residuos",alt:"Monitores y computadoras en desuso apilados",cr:"AvWijk · dominio público",u:"https://commons.wikimedia.org/wiki/File:Ewaste-pile.jpg"}
+  {f:"residuos",alt:"Monitores y computadoras en desuso apilados",cr:"AvWijk · dominio público",u:"https://commons.wikimedia.org/wiki/File:Ewaste-pile.jpg"},
+  {f:"centinela",alt:"Minas a cielo abierto del distrito Centinela, en el desierto de Atacama, vistas desde la Estación Espacial Internacional",cr:"Alexander Gerst · CC BY-SA 2.0",u:"https://commons.wikimedia.org/wiki/File:Centinela_mining_district_open_pits.jpg"},
+  {f:"chuquicamata",alt:"Terrazas de la mina de cobre de Chuquicamata, Chile",cr:"Diego Delso · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_121.JPG"},
+  {f:"baterias",alt:"Celdas de batería de ion de litio",cr:"Sevenethics · CC0",u:"https://commons.wikimedia.org/wiki/File:18650_and_21700_lithium_ion_battery_cell.jpg"},
+  {f:"fibra",alt:"Bandejas de empalme de fibra óptica",cr:"Syced · CC0",u:"https://commons.wikimedia.org/wiki/File:Fujikura_optic_fiber_at_Science_Museum.jpg"},
+  {f:"bobina",alt:"Bobina de cable de fibra óptica a la vera de un camino",cr:"Antti Leppänen · CC BY 4.0",u:"https://commons.wikimedia.org/wiki/File:Optical_fibre_cable_reel_Finland.jpg"},
+  {f:"antena",alt:"Antena parabólica de una estación satelital",cr:"NOAA · dominio público",u:"https://commons.wikimedia.org/wiki/File:Satellite_antenna_at_Wallops_Island,_Virginia_(2268-466).jpg"},
+  {f:"raspberry",alt:"Placa Raspberry Pi 4, una computadora de placa única",cr:"Laserlicht · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg"},
+  {f:"biblioteca",alt:"Estanterías con libros en una biblioteca comunitaria",cr:"Micheal Kaluba · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Books_and_Bookshelves_in_Mansueto_Library.jpg"},
+  {f:"libros",alt:"Libros en un estante de una biblioteca pública",cr:"AKibombo · CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/File:Books_in_bookshelves_at_Bugiri_District_Public_Library,_Bugiri.jpg"}
 ];
 
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
