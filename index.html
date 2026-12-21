@@ -351,7 +351,7 @@ const IC = {
   biblio:'<svg viewBox="0 0 64 64" fill="none" stroke="#007f8f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52V14M20 52V10M28 52V16"/><path d="M36 50l8-38 10 2-8 38z"/><path d="M8 54h48"/></svg>',
   puerta:'<svg viewBox="0 0 80 110"><path d="M10 110V30a30 30 0 0 1 60 0v80z" fill="#414042"/><path d="M18 110V32a22 22 0 0 1 44 0v78z" fill="#00AEC3"/><path d="M40 10v100" stroke="#fff" stroke-width="3"/></svg>'
 };
-const FOTO = {salinas:'https://commons.wikimedia.org/wiki/Special:FilePath/Salinas_Grandes_(Jujuy_and_Salta)_02.jpg?width=800',cables:'https://commons.wikimedia.org/wiki/Special:FilePath/1901_Eastern_Telegraph_cables.png?width=800',atacama:'https://commons.wikimedia.org/wiki/Special:FilePath/Salar_de_Atacama_-_Chile.jpg?width=800',piletas:'https://commons.wikimedia.org/wiki/Special:FilePath/Salinas_grandes-piletas.jpg?width=800',servidores:'https://commons.wikimedia.org/wiki/Special:FilePath/Datacenter_Server_Racks_(22370909788).jpg?width=800',residuos:'https://commons.wikimedia.org/wiki/Special:FilePath/Ewaste-pile.jpg?width=800',placa:'https://commons.wikimedia.org/wiki/Special:FilePath/Portable_AM_FM_radio_inside_macro_0727_01.JPG?width=800',fibra:'https://commons.wikimedia.org/wiki/Special:FilePath/Fujikura_optic_fiber_at_Science_Museum.jpg?width=800',antena:'https://commons.wikimedia.org/wiki/Special:FilePath/Satellite_antenna_at_Wallops_Island,_Virginia_(2268-466).jpg?width=800',raspberry:'https://commons.wikimedia.org/wiki/Special:FilePath/Raspberry_Pi_4_Model_B_-_Top.jpg?width=800',bobina:'https://commons.wikimedia.org/wiki/Special:FilePath/Optical_fibre_cable_reel_Finland.jpg?width=800',chuquicamata:'https://commons.wikimedia.org/wiki/Special:FilePath/Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_121.JPG?width=800',baterias:'https://commons.wikimedia.org/wiki/Special:FilePath/18650_and_21700_lithium_ion_battery_cell.jpg?width=800',centinela:'https://commons.wikimedia.org/wiki/Special:FilePath/Centinela_mining_district_open_pits.jpg?width=800',camara:'https://commons.wikimedia.org/wiki/Special:FilePath/2016_Operator_kamery_w_czasie_pracy.JPG?width=800',mapacables:'https://commons.wikimedia.org/wiki/Special:FilePath/Submarine_cable_map_umap.png?width=800',joystick:'https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-360-Wireless-Controller-White.jpg?width=800',lectura:'https://commons.wikimedia.org/wiki/Special:FilePath/Person_turning_a_page_in_an_open_book_while_seated_indoors.jpg?width=800',pila:'https://commons.wikimedia.org/wiki/Special:FilePath/Stack_of_multicolored_books_on_a_table.jpg?width=800',proyeccion:'https://commons.wikimedia.org/wiki/Special:FilePath/WikiCamp_Morocco_2026_Day_3_-_Presenter_speaking_at_a_lecture_with_projected_slides_-_0032.jpg?width=800',cuaderno:'https://commons.wikimedia.org/wiki/Special:FilePath/Taking_notes_with_a_pencil_(Unsplash).jpg?width=800'};
+const FOTO = {salinas:'img/salinas.jpg',cables:'img/cables1901.jpg',atacama:'img/atacama.jpg',piletas:'img/piletas.jpg',servidores:'img/servidores.jpg',residuos:'img/residuos.jpg',placa:'img/placa.jpg',fibra:'img/fibra.jpg',antena:'img/antena.jpg',raspberry:'img/raspberry.jpg',bobina:'img/bobina.jpg',chuquicamata:'img/chuquicamata.jpg',baterias:'img/baterias.jpg',centinela:'img/centinela.jpg',camara:'img/camara_c.jpg',mapacables:'img/mapacables.jpg',joystick:'img/joystick_c.jpg',lectura:'img/lectura_c.jpg',pila:'img/pila_c.jpg',proyeccion:'img/proyeccion_c.jpg',cuaderno:'img/cuaderno_c.jpg'};
 
 const SALAS = [
   {id:"propuesta",t:"La propuesta",d:"Por qué este taller, objetivos, ejes de contenido y recorrido.",foto:"placa",c:"c1",txt:"t-propuesta",sinLista:true},
@@ -472,7 +472,7 @@ document.getElementById("rayos").innerHTML = SALAS.map((s,i)=>{
   const salasEl = document.getElementById("salas"), rayos = document.getElementById("rayos");
   const items = [...salasEl.querySelectorAll(".sala")];
   const escritorio = matchMedia("(min-width:700px)"), calma = matchMedia("(prefers-reduced-motion:reduce)");
-  const VUELTA = 120; /* segundos por vuelta completa */
+  const VUELTA = 60; /* segundos por vuelta completa */
   let giro = 0, previo = null, pausa = false, listo = false;
   setTimeout(()=>{ listo = true; items.forEach(el=>el.style.animation="none"); }, 1900);
   salasEl.addEventListener("pointerover", e=>{ if(e.target.closest(".sala")) pausa = true; });
@@ -481,7 +481,7 @@ document.getElementById("rayos").innerHTML = SALAS.map((s,i)=>{
   salasEl.addEventListener("focusout", ()=>pausa = false);
   function cuadro(t){
     const dt = previo===null ? 0 : Math.min((t-previo)/1000, 0.1); previo = t;
-    if(listo && escritorio.matches && !calma.matches && !document.body.classList.contains("modo-sala")){
+    if(listo && escritorio.matches && !document.body.classList.contains("modo-sala")){
       if(!pausa) giro += dt * 2*Math.PI / VUELTA;
       items.forEach((el,i)=>{
         const a=(i/N)*2*Math.PI-Math.PI/2+giro, c=Math.cos(a), n=Math.sin(a);
