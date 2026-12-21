@@ -83,7 +83,7 @@ a.cartel:hover .flecha{transform:translateX(5px)}
 .orbita{position:relative;aspect-ratio:1/1;width:100%}
 .orbita::before{content:"";position:absolute;inset:16%;border:2px dashed #b9e9ef;border-radius:50%;animation:gira 80s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
-.rayos{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rayos{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 50%}
 .rayos line{stroke:var(--celeste);stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round;opacity:.75;animation:rayo 1.1s ease-out both,fluye 2.4s linear infinite;animation-delay:var(--d),calc(var(--d) + 1.1s)}
 @keyframes rayo{from{opacity:0;stroke-dashoffset:60}}
 @keyframes fluye{to{stroke-dashoffset:-22}}
@@ -115,10 +115,7 @@ a.cartel:hover .flecha{transform:translateX(5px)}
 .sala .vista svg{position:absolute;inset:0;margin:auto;width:52%;height:auto}
 .sala .num{position:absolute;top:3%;right:3%;min-width:21px;height:21px;padding:0 4px;border-radius:11px;background:#fff;border:2px solid var(--gris);font-style:normal;font-weight:800;font-size:11px;display:grid;place-items:center;color:var(--gris)}
 .sala .num:empty{display:none}
-.sala .rotulo{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);color:#fff;font-weight:700;font-size:12.5px;line-height:1.15;text-align:center;padding:5px 9px;border-radius:9px;width:max-content;max-width:140px;z-index:3}
-.sala.arriba .rotulo{top:auto;bottom:calc(100% + 6px)}
-.sala.der .rotulo{left:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:left}
-.sala.izq .rotulo{left:auto;right:calc(100% + 8px);top:50%;transform:translateY(-50%);text-align:right}
+.sala .rotulo{position:absolute;left:calc(50% + var(--c,0)*60%);top:calc(50% + var(--n,1)*60%);transform:translate(calc(-50% + var(--c,0)*50%),calc(-50% + var(--n,1)*50%));color:#fff;font-weight:700;font-size:12.5px;line-height:1.15;text-align:center;padding:5px 9px;border-radius:9px;width:max-content;max-width:140px;z-index:3}
 .c1 .rotulo{background:var(--celeste-osc)}.c2 .rotulo{background:var(--gris)}.c3 .rotulo{background:var(--magenta-osc)}.c4 .rotulo{background:#0a6a78}
 .sala.puerta .vista{background:#fff}
 .sala.puerta .vista svg{width:44%;top:auto;bottom:0}
@@ -463,12 +460,42 @@ document.getElementById("salas").innerHTML = SALAS.map((s,i)=>{
   const a=(i/N)*2*Math.PI-Math.PI/2, c=Math.cos(a), n=Math.sin(a);
   const x=50+34*c, y=50+34*n;
   const lado = i===0 ? "arriba" : c>0.25 ? "der" : c<-0.25 ? "izq" : "";
-  return `<a class="sala ${s.c} ${lado} ${s.puerta?"puerta":""}" href="#${s.id}" data-id="${s.id}" style="--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%;--d:${(0.15+i*0.05).toFixed(2)}s"><span class="vista">${vista(s)}<em class="num">${cuenta(s)}</em></span><span class="rotulo">${s.t}</span></a>`;
+  return `<a class="sala ${s.c} ${lado} ${s.puerta?"puerta":""}" href="#${s.id}" data-id="${s.id}" style="--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%;--c:${c.toFixed(3)};--n:${n.toFixed(3)};--d:${(0.15+i*0.05).toFixed(2)}s"><span class="vista">${vista(s)}<em class="num">${cuenta(s)}</em></span><span class="rotulo">${s.t}</span></a>`;
 }).join("");
 document.getElementById("rayos").innerHTML = SALAS.map((s,i)=>{
   const a=(i/N)*2*Math.PI-Math.PI/2, c=Math.cos(a), n=Math.sin(a);
   return `<line x1="${(50+10*c).toFixed(2)}" y1="${(50+10*n).toFixed(2)}" x2="${(50+29*c).toFixed(2)}" y2="${(50+29*n).toFixed(2)}" vector-effect="non-scaling-stroke" style="--d:${(0.1+i*0.05).toFixed(2)}s"/>`;
 }).join("");
+
+/* Las salas giran sin parar alrededor de la ilustración (se pausa al pasar el mouse) */
+(function orbitar(){
+  const salasEl = document.getElementById("salas"), rayos = document.getElementById("rayos");
+  const items = [...salasEl.querySelectorAll(".sala")];
+  const escritorio = matchMedia("(min-width:700px)"), calma = matchMedia("(prefers-reduced-motion:reduce)");
+  const VUELTA = 120; /* segundos por vuelta completa */
+  let giro = 0, previo = null, pausa = false, listo = false;
+  setTimeout(()=>{ listo = true; items.forEach(el=>el.style.animation="none"); }, 1900);
+  salasEl.addEventListener("pointerover", e=>{ if(e.target.closest(".sala")) pausa = true; });
+  salasEl.addEventListener("pointerout", e=>{ if(!e.relatedTarget || !e.relatedTarget.closest(".sala")) pausa = false; });
+  salasEl.addEventListener("focusin", ()=>pausa = true);
+  salasEl.addEventListener("focusout", ()=>pausa = false);
+  function cuadro(t){
+    const dt = previo===null ? 0 : Math.min((t-previo)/1000, 0.1); previo = t;
+    if(listo && escritorio.matches && !calma.matches && !document.body.classList.contains("modo-sala")){
+      if(!pausa) giro += dt * 2*Math.PI / VUELTA;
+      items.forEach((el,i)=>{
+        const a=(i/N)*2*Math.PI-Math.PI/2+giro, c=Math.cos(a), n=Math.sin(a);
+        el.style.setProperty("--x", (50+34*c).toFixed(3)+"%");
+        el.style.setProperty("--y", (50+34*n).toFixed(3)+"%");
+        el.style.setProperty("--c", c.toFixed(3));
+        el.style.setProperty("--n", n.toFixed(3));
+      });
+      rayos.style.transform = `rotate(${giro}rad)`;
+    }
+    requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+})();
 
 const panel = document.getElementById("panel");
 const q = document.getElementById("q");
